@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>mymizu Dashboard - Zone Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="./styles.css" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f5f7fa;
+            color: #2c2f32;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .tonal-shift {
+            background-color: #eef1f4;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-dim": "#704700",
+                      "on-surface": "#2c2f32",
+                      "tertiary-fixed": "#aea6ff",
+                      "tertiary": "#564cb5",
+                      "surface-container-high": "#dfe3e7",
+                      "primary-fixed": "#64c2fc",
+                      "on-primary-fixed-variant": "#004463",
+                      "on-secondary-fixed-variant": "#714800",
+                      "on-surface-variant": "#595c5e",
+                      "on-background": "#2c2f32",
+                      "on-tertiary": "#f5f0ff",
+                      "error": "#b31b25",
+                      "tertiary-fixed-dim": "#9f97ff",
+                      "inverse-on-surface": "#9a9da0",
+                      "outline": "#74777a",
+                      "on-error": "#ffefee",
+                      "surface-dim": "#d0d5d9",
+                      "error-container": "#fb5151",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#55b4ee",
+                      "secondary-fixed-dim": "#ffb54b",
+                      "surface": "#f5f7fa",
+                      "error-dim": "#9f0519",
+                      "background": "#f5f7fa",
+                      "surface-tint": "#00628c",
+                      "tertiary-container": "#aea6ff",
+                      "surface-variant": "#d9dde1",
+                      "on-secondary": "#fff0e2",
+                      "on-primary-container": "#003b56",
+                      "on-primary": "#e9f4ff",
+                      "secondary-container": "#ffc880",
+                      "surface-container-highest": "#d9dde1",
+                      "on-tertiary-fixed-variant": "#332691",
+                      "outline-variant": "#abadb0",
+                      "surface-container": "#e5e8ec",
+                      "on-secondary-fixed": "#4b2e00",
+                      "inverse-primary": "#64c2fc",
+                      "on-tertiary-container": "#2a1a88",
+                      "on-primary-fixed": "#002336",
+                      "tertiary-dim": "#4a40a8",
+                      "secondary-fixed": "#ffc880",
+                      "on-secondary-container": "#643f00",
+                      "primary-container": "#64c2fc",
+                      "primary": "#00628c",
+                      "secondary": "#7f5200",
+                      "inverse-surface": "#0b0f11",
+                      "primary-dim": "#00557a",
+                      "on-tertiary-fixed": "#12005c",
+                      "surface-bright": "#f5f7fa",
+                      "on-error-container": "#570008",
+                      "surface-container-low": "#eef1f4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Plus Jakarta Sans"]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface flex h-screen overflow-hidden" data-page="admin-zone">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 border-r border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col p-4 space-y-2 shrink-0">
+<div class="flex items-center gap-3 px-2 py-4 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="water_drop">water_drop</span>
+</div>
+<div>
+<h1 class="text-xl font-black text-sky-800 dark:text-sky-200 leading-tight">mymizu</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Diagnosis System</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all duration-300 ease-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all duration-300 ease-out hover:translate-x-1" href="admin.html">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+<span class="font-medium">Amap</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all duration-300 ease-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-900 text-sky-700 dark:text-sky-300 shadow-sm rounded-xl font-bold transition-all duration-300 ease-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-medium">Hydration Zones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all duration-300 ease-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<button class="mt-auto w-full py-3 px-4 bg-primary text-on-primary rounded-full font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+            Export Data
+        </button>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 relative overflow-hidden flex flex-col">
+<!-- Top Nav Bar -->
+<header class="sticky top-0 z-50 flex justify-between items-center px-8 py-4 w-full bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800">
+<div class="flex flex-col">
+<h2 class="text-2xl font-bold bg-gradient-to-br from-sky-700 to-sky-400 bg-clip-text text-transparent tracking-tight">Zone Analysis</h2>
+<p class="text-xs text-slate-500" id="zone-subtitle">Shibuya Crossing District • Live Diagnostics</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-8 mr-4">
+<button class="text-slate-500 dark:text-slate-400 hover:text-sky-500 transition-colors font-medium">Overview</button>
+<button class="text-sky-700 dark:text-sky-300 font-semibold border-b-2 border-sky-600 pb-1">Map View</button>
+<button class="text-slate-500 dark:text-slate-400 hover:text-sky-500 transition-colors font-medium">Zone Analysis</button>
+<button class="text-slate-500 dark:text-slate-400 hover:text-sky-500 transition-colors font-medium">Reports</button>
+</div>
+<div class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-700 pl-6">
+<button class="p-2 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="professional male administrator headshot with neutral background and soft lighting, corporate style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp4AX4ItBbu5InXZkXVaPXT0oL31eEkqlT40W_jtm8SWsUllUjkbYY7-7JmgTAJi53ycjwdJvWOUVyAwdtnYLZshKDYCZujAe2IvbWdDrVY8d7M3-Jf1R1THu9MsQQ78QaXBmlkuazAwr4jT_PBsqNNLnL6tU5Twi7SYrdoQZP8ZeE_P4qe2Krp9rdBRM4NEGksxIEo1TlkEliiOfj8L1zyeiPF__xptYBx_RcXBKZ3TknFk9HX7eRxGbsbzZdqff-wN6nL9-w73dq"/>
+</div>
+</div>
+</header>
+<!-- Map Interaction Area -->
+<div class="flex-1 relative bg-surface-container">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full" id="zone-map-canvas"></div>
+</div>
+</div>
+<!-- Analysis Side Panel -->
+<div class="absolute right-0 top-0 bottom-0 w-[420px] bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl shadow-[-10px_0_40px_rgba(0,0,0,0.05)] border-l border-white/20 p-8 overflow-y-auto hide-scrollbar z-10">
+<!-- Panel Header -->
+<div class="flex justify-between items-start mb-10">
+<div>
+<span class="inline-block px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-[10px] font-extrabold uppercase tracking-widest mb-3">Zone Diagnosis</span>
+<h3 class="text-3xl font-black text-on-surface tracking-tighter leading-none" id="zone-title">Shibuya Central</h3>
+<p class="text-on-surface-variant text-sm mt-1" id="zone-sector">Grid Sector #482-B</p>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors" id="zone-close-button" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- High-Level Insight -->
+<div class="p-6 rounded-lg bg-surface-container-low mb-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -mr-8 -mt-8"></div>
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="error">error</span>
+<h4 class="text-sm font-bold text-primary">Diagnosis Summary</h4>
+</div>
+<p class="text-on-surface font-medium leading-relaxed" id="zone-summary">
+                        High footfall density detected with <span class="text-error font-bold">critically low</span> refill behavior. Average walking distance to next spot exceeds 400m.
+                    </p>
+</div>
+<!-- Bento Grid Metrics -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="bg-surface-container-lowest p-5 rounded-lg shadow-sm border border-slate-50">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider mb-1">Refill Spots</p>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-black text-on-surface" id="zone-refill-spots">12</span>
+<span class="text-xs text-error font-bold pb-1 flex items-center" id="zone-refill-delta">
+<span class="material-symbols-outlined text-xs" data-icon="arrow_downward">arrow_downward</span> live
+                            </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-lg shadow-sm border border-slate-50">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider mb-1">Partner Cafes</p>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-black text-on-surface" id="zone-partner-cafes">08</span>
+<span class="text-xs text-sky-500 font-bold pb-1 flex items-center" id="zone-partner-delta">
+<span class="material-symbols-outlined text-xs" data-icon="arrow_upward">arrow_upward</span> live
+                            </span>
+</div>
+</div>
+</div>
+<!-- Behavior Breakdown -->
+<section class="mb-10">
+<h5 class="text-xs font-black uppercase tracking-widest text-on-surface-variant mb-6 flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+                        Behavior Breakdown
+                    </h5>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-sm font-semibold">User Retention</span>
+<span class="text-sm font-bold" id="zone-retention-value">34%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" id="zone-retention-bar" style="width: 34%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-sm font-semibold">Session Success Rate</span>
+<span class="text-sm font-bold" id="zone-success-value">18%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error-container rounded-full" id="zone-success-bar" style="width: 18%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-sm font-semibold">Discovery Rate</span>
+<span class="text-sm font-bold" id="zone-discovery-value">62%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" id="zone-discovery-bar" style="width: 62%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Smart Nudge Preview -->
+<div class="mb-8 p-6 bg-gradient-to-br from-sky-700 to-sky-900 rounded-lg text-white relative overflow-hidden">
+<span class="material-symbols-outlined absolute top-2 right-2 text-white/20 text-6xl rotate-12" data-icon="bolt">bolt</span>
+<div class="flex items-center gap-2 mb-3">
+<div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest">Smart Nudge Active</span>
+</div>
+<p class="text-sm text-sky-100 mb-4 leading-relaxed font-medium" id="zone-nudge-preview">
+                        "Hot weather alert: Refill spots in your vicinity are 100% free. Stay hydrated!"
+                    </p>
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<img alt="User" class="w-6 h-6 rounded-full border-2 border-sky-800" data-alt="young woman headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcqWeMQwvWS8UttwXWnkH6-9zL_O0GzogqHZh08PZdfHx_Ryo_IjpD74koeSpiHG6IfjwudExaBOB5uh5kqiNr-Vxac4_nzhRfsWWM9VPKGGLDd-TkvXHwryuRmktLNnMOML4oN_oOhhAbJww3o_1FsahQkLelqq1QtJDMNZYGzT0jkApkotvHDvxvrB5NQfAX9ihUfiY2tXDXOG-iEldo6S8tdBXGmLkMOi31UDs652YYs_lxCVfRpFqZLcgisH1bUI0oEFT3bY-q"/>
+<img alt="User" class="w-6 h-6 rounded-full border-2 border-sky-800" data-alt="young man headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp0J-tORkHaX9dAs1N3BrO5sCmwQhY9BE2QQkBu76lgr6is_b2XkFWAm-gQfeKCAhd-r6alLRbT1ohUkZN5EwA2_NkLFkeavMwWO82Pp5JFOojT3s1MU3ZUzGnRdaeaWEJTXRVJYWWgoIp-HCcOnX6DYjkdQv2G8LdAFqonEtSq2BU3hNfJHrW1q-4pH_JpO6A7lDfKmnSg5nGbrcEfHzrqKDrzAASdo4I9z7s6TUtCdw2WLhEI-bkS9ce1mwdwTMsUAYBQSyzKQhF"/>
+</div>
+<span class="text-[10px] font-bold text-sky-200" id="zone-nudge-impact">Impacting 1.2k users currently</span>
+</div>
+</div>
+<!-- Impact Projection -->
+<div class="bg-surface-container-low p-6 rounded-lg">
+<h5 class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant mb-4">Environmental Impact Projection</h5>
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="eco">eco</span>
+</div>
+<div>
+<p class="text-2xl font-black text-on-surface" id="zone-impact-estimate">~5,000</p>
+<p class="text-xs text-on-surface-variant font-medium">bottles reduced / month</p>
+</div>
+</div>
+<button class="w-full mt-6 py-4 bg-white text-primary border border-primary/10 rounded-full font-bold text-sm hover:bg-primary hover:text-white transition-all duration-300" id="zone-primary-action" type="button">
+                        Implement Strategic Expansion
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl shadow-[0_-8px_30px_rgb(0,0,0,0.06)] rounded-t-[2.5rem] border-t border-white/20">
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="text-[11px] font-medium font-['Plus_Jakarta_Sans']">Map</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 rounded-full px-5 py-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="water_full">water_full</span>
+<span class="text-[11px] font-medium font-['Plus_Jakarta_Sans']">Refill</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+<span class="text-[11px] font-medium font-['Plus_Jakarta_Sans']">Growth</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[11px] font-medium font-['Plus_Jakarta_Sans']">Profile</span>
+</button>
+</nav>
+<script src="./ui.js"></script>
+</body></html>

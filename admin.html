@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>mymizu Diagnosis Dashboard - Map View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="./styles.css" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-dim": "#704700",
+                        "on-surface": "#2c2f32",
+                        "tertiary-fixed": "#aea6ff",
+                        "tertiary": "#564cb5",
+                        "surface-container-high": "#dfe3e7",
+                        "primary-fixed": "#64c2fc",
+                        "on-primary-fixed-variant": "#004463",
+                        "on-secondary-fixed-variant": "#714800",
+                        "on-surface-variant": "#595c5e",
+                        "on-background": "#2c2f32",
+                        "on-tertiary": "#f5f0ff",
+                        "error": "#b31b25",
+                        "tertiary-fixed-dim": "#9f97ff",
+                        "inverse-on-surface": "#9a9da0",
+                        "outline": "#74777a",
+                        "on-error": "#ffefee",
+                        "surface-dim": "#d0d5d9",
+                        "error-container": "#fb5151",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#55b4ee",
+                        "secondary-fixed-dim": "#ffb54b",
+                        "surface": "#f5f7fa",
+                        "error-dim": "#9f0519",
+                        "background": "#f5f7fa",
+                        "surface-tint": "#00628c",
+                        "tertiary-container": "#aea6ff",
+                        "surface-variant": "#d9dde1",
+                        "on-secondary": "#fff0e2",
+                        "on-primary-container": "#003b56",
+                        "on-primary": "#e9f4ff",
+                        "secondary-container": "#ffc880",
+                        "surface-container-highest": "#d9dde1",
+                        "on-tertiary-fixed-variant": "#332691",
+                        "outline-variant": "#abadb0",
+                        "surface-container": "#e5e8ec",
+                        "on-secondary-fixed": "#4b2e00",
+                        "inverse-primary": "#64c2fc",
+                        "on-tertiary-container": "#2a1a88",
+                        "on-primary-fixed": "#002336",
+                        "tertiary-dim": "#4a40a8",
+                        "secondary-fixed": "#ffc880",
+                        "on-secondary-container": "#643f00",
+                        "primary-container": "#64c2fc",
+                        "primary": "#00628c",
+                        "secondary": "#7f5200",
+                        "inverse-surface": "#0b0f11",
+                        "primary-dim": "#00557a",
+                        "on-tertiary-fixed": "#12005c",
+                        "surface-bright": "#f5f7fa",
+                        "on-error-container": "#570008",
+                        "surface-container-low": "#eef1f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container" data-page="admin-map">
+<div class="fixed inset-0 z-0">
+<div class="w-full h-full" id="admin-map-canvas"></div>
+<div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
+</div>
+
+<nav class="fixed left-6 top-4 z-30 flex gap-2 rounded-full bg-surface-container-lowest/90 p-2 shadow-[0_16px_36px_rgba(11,15,17,0.12)] backdrop-blur-xl border border-white/40" aria-label="Admin sections">
+<button class="admin-tab-button rounded-full bg-primary px-5 py-3 text-xs font-extrabold uppercase tracking-[0.12em] text-on-primary shadow-sm" data-admin-tab="red-zones" type="button">Red Zones</button>
+<button class="admin-tab-button rounded-full px-5 py-3 text-xs font-extrabold uppercase tracking-[0.12em] text-on-surface-variant transition-colors" data-admin-tab="suggestions" type="button">Suggestions</button>
+<button class="admin-tab-button rounded-full px-5 py-3 text-xs font-extrabold uppercase tracking-[0.12em] text-on-surface-variant transition-colors" data-admin-tab="notifications" type="button">Notifications</button>
+</nav>
+
+<aside class="fixed left-6 top-24 bottom-6 z-20 w-[320px] rounded-[2rem] bg-surface-container-lowest/88 backdrop-blur-2xl shadow-[0_20px_50px_rgba(15,23,42,0.12)] border border-white/30 overflow-hidden">
+<section class="h-full" data-admin-panel="red-zones">
+<div class="px-6 py-5 border-b border-slate-200/70">
+<p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Admin Red Zones</p>
+<h2 class="mt-2 text-2xl font-black tracking-tight">Open a zone</h2>
+<p class="mt-2 text-sm text-on-surface-variant">Use the side rail to inspect the current red zones and jump into zone detail.</p>
+</div>
+<div class="p-4 space-y-3 overflow-y-auto h-[calc(100%-122px)]" id="admin-zone-nav">
+<div class="rounded-[1.5rem] bg-surface-container-low p-4">
+<p class="text-xs font-semibold text-on-surface-variant">Loading red zones...</p>
+<p class="mt-2 text-sm font-bold text-on-surface">Syncing live station density</p>
+</div>
+</div>
+</section>
+
+<section class="hidden h-full" data-admin-panel="suggestions">
+<div class="px-6 py-5 border-b border-slate-200/70">
+<p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Station Suggestions</p>
+<h2 class="mt-2 text-2xl font-black tracking-tight">Add coverage</h2>
+<p class="mt-2 text-sm text-on-surface-variant">Suggested refill locations are ranked by areas with fewer stations, longer walks, and partner potential.</p>
+</div>
+<div class="p-4 space-y-3 overflow-y-auto h-[calc(100%-142px)]" id="admin-suggestion-list">
+<div class="rounded-[1.5rem] bg-surface-container-low p-4">
+<p class="text-xs font-semibold text-on-surface-variant">Loading suggestions...</p>
+<p class="mt-2 text-sm font-bold text-on-surface">Finding low-coverage gaps</p>
+</div>
+</div>
+</section>
+
+<section class="hidden h-full" data-admin-panel="notifications">
+<div class="px-6 py-5 border-b border-slate-200/70">
+<p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Notification Examples</p>
+<h2 class="mt-2 text-2xl font-black tracking-tight">Message prompts</h2>
+<p class="mt-2 text-sm text-on-surface-variant">Preview refill reminders that users can receive when they enter a red zone.</p>
+</div>
+<div class="p-4 space-y-3 overflow-y-auto h-[calc(100%-142px)]" id="admin-notification-list">
+<div class="rounded-[1.5rem] bg-surface-container-low p-4">
+<p class="text-xs font-semibold text-on-surface-variant">Loading messages...</p>
+<p class="mt-2 text-sm font-bold text-on-surface">Preparing red-zone notification examples</p>
+</div>
+</div>
+</section>
+</aside>
+
+<div class="fixed top-0 left-0 w-full z-20 px-6 pt-4 space-y-4">
+<div class="w-full max-w-md mx-auto relative">
+<div class="absolute left-4 top-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-on-surface-variant/60">search</span>
+</div>
+<input class="w-full bg-surface-container-lowest/90 backdrop-blur-md rounded-full py-4 pl-12 pr-6 border-none shadow-[0_4px_20px_rgb(0,0,0,0.05)] text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/40" placeholder="Search red zones..." type="text"/>
+</div>
+</div>
+
+<div class="fixed right-6 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-3">
+<button class="w-12 h-12 bg-surface-container-lowest/90 backdrop-blur-md rounded-full shadow-lg flex items-center justify-center text-primary transition-all active:scale-90" id="admin-map-reset" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-lowest/90 backdrop-blur-md rounded-full shadow-lg flex items-center justify-center text-on-surface-variant transition-all active:scale-90" id="admin-map-focus-zone" type="button">
+<span class="material-symbols-outlined">layers</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-lowest/90 backdrop-blur-md rounded-full shadow-lg flex items-center justify-center text-on-surface-variant transition-all active:scale-90" id="admin-map-zoom-in" type="button">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-lowest/90 backdrop-blur-md rounded-full shadow-lg flex items-center justify-center text-on-surface-variant transition-all active:scale-90" id="admin-map-zoom-out" type="button">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+
+<script src="./ui.js"></script>
+</body></html>

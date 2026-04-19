@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>mymizu - Growth Journey</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="./styles.css" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-dim": "#704700",
+                      "on-surface": "#2c2f32",
+                      "tertiary-fixed": "#aea6ff",
+                      "tertiary": "#564cb5",
+                      "surface-container-high": "#dfe3e7",
+                      "primary-fixed": "#64c2fc",
+                      "on-primary-fixed-variant": "#004463",
+                      "on-secondary-fixed-variant": "#714800",
+                      "on-surface-variant": "#595c5e",
+                      "on-background": "#2c2f32",
+                      "on-tertiary": "#f5f0ff",
+                      "error": "#b31b25",
+                      "tertiary-fixed-dim": "#9f97ff",
+                      "inverse-on-surface": "#9a9da0",
+                      "outline": "#74777a",
+                      "on-error": "#ffefee",
+                      "surface-dim": "#d0d5d9",
+                      "error-container": "#fb5151",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#55b4ee",
+                      "secondary-fixed-dim": "#ffb54b",
+                      "surface": "#f5f7fa",
+                      "error-dim": "#9f0519",
+                      "background": "#f5f7fa",
+                      "surface-tint": "#00628c",
+                      "tertiary-container": "#aea6ff",
+                      "surface-variant": "#d9dde1",
+                      "on-secondary": "#fff0e2",
+                      "on-primary-container": "#003b56",
+                      "on-primary": "#e9f4ff",
+                      "secondary-container": "#ffc880",
+                      "surface-container-highest": "#d9dde1",
+                      "on-tertiary-fixed-variant": "#332691",
+                      "outline-variant": "#abadb0",
+                      "surface-container": "#e5e8ec",
+                      "on-secondary-fixed": "#4b2e00",
+                      "inverse-primary": "#64c2fc",
+                      "on-tertiary-container": "#2a1a88",
+                      "on-primary-fixed": "#002336",
+                      "tertiary-dim": "#4a40a8",
+                      "secondary-fixed": "#ffc880",
+                      "on-secondary-container": "#643f00",
+                      "primary-container": "#64c2fc",
+                      "primary": "#00628c",
+                      "secondary": "#7f5200",
+                      "inverse-surface": "#0b0f11",
+                      "primary-dim": "#00557a",
+                      "on-tertiary-fixed": "#12005c",
+                      "surface-bright": "#f5f7fa",
+                      "on-error-container": "#570008",
+                      "surface-container-low": "#eef1f4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Plus Jakarta Sans"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .tap-highlight-transparent {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<script>
+    window.location.replace("refill.html#growth-journey");
+  </script>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32 overflow-x-hidden" data-page="consumer-growth">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 flex justify-between items-center px-8 py-4 w-full bg-white/70 backdrop-blur-xl border-b border-slate-100 font-['Plus_Jakarta_Sans'] antialiased tracking-tight shadow-sm">
+<div class="flex items-center gap-2">
+<span class="text-2xl font-bold bg-gradient-to-br from-sky-700 to-sky-400 bg-clip-text text-transparent">mymizu</span>
+</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-slate-500 hover:text-sky-500 transition-colors" href="#">Overview</a>
+<a class="text-slate-500 hover:text-sky-500 transition-colors" href="#">Map View</a>
+<a class="text-slate-500 hover:text-sky-500 transition-colors" href="#">Zone Analysis</a>
+<a class="text-sky-700 font-semibold border-b-2 border-sky-600 pb-1" href="#">Reports</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100/50 rounded-lg transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-100/50 rounded-lg transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-white">
+<img class="w-full h-full object-cover" data-alt="Administrator Profile picture of a friendly professional person with a clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM9TGjKmQxZLR4CEuVLXNQKywBm9rTv4WLnqaEiHEM2sdO9QZQbaqvZaDbD8sTLhtGOqEhtwqRrv9kEiR28Ai_kDDs5mXbrgWDbabZmDYdkB8vJyYDM9pU9gmjXP0KdYJ9NEV7ZuMkHWvyLPR2_ZgMG5zqi0xlCrTL5qOG7J5s6XcZbI4k5WEnX9jQ6uchM2hlm6hoYsqH0PgTwTpEhcLkULkKD7_gFjq41mxn54WjWosX7K-VrUvE3GEQny25tq4mHn9g9y0fFUqs"/>
+</div>
+</div>
+</header>
+<main class="max-w-screen-xl mx-auto px-6 pt-8">
+<!-- Hero Section: Impact Forest -->
+<section class="mb-12 text-center md:text-left">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div>
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">The Fluid Sanctuary</span>
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-on-surface">Your Impact Forest</h1>
+</div>
+<div class="bg-secondary-container px-6 py-3 rounded-full flex items-center gap-3 self-center md:self-auto">
+<span class="material-symbols-outlined text-on-secondary-fixed">workspace_premium</span>
+<span class="text-on-secondary-fixed font-bold text-sm tracking-tight">Level 12 Forest Guardian</span>
+</div>
+</div>
+<!-- Central Progress Visual -->
+<div class="relative flex justify-center py-12">
+<div class="relative w-80 h-80 md:w-96 md:h-96 flex items-center justify-center">
+<!-- Outer Ring Background -->
+<div class="absolute inset-0 rounded-full border-[12px] border-surface-container-low"></div>
+<!-- Active Progress Ring -->
+<svg class="absolute inset-0 w-full h-full transform -rotate-90">
+<circle class="text-primary-fixed" cx="50%" cy="50%" fill="none" r="46%" stroke="currentColor" stroke-dasharray="100 100" stroke-dashoffset="30" stroke-width="12"></circle>
+</svg>
+<!-- Centered Plant Content -->
+<div class="relative z-10 w-64 h-64 md:w-80 md:h-80 bg-surface-container-lowest rounded-full shadow-2xl flex items-center justify-center overflow-hidden border-4 border-white">
+<div class="absolute inset-0 opacity-10 bg-gradient-to-b from-primary to-transparent"></div>
+<div class="text-center p-8">
+<img class="w-40 h-40 md:w-48 md:h-48 object-contain mx-auto mb-4 drop-shadow-xl" data-alt="A cheerful green sprout mascot character with leaves on its head and outstretched arms" src="/public/images/sprout-character.png"/>
+<p class="text-primary font-black text-4xl mb-1 tracking-tighter">70%</p>
+<p class="text-on-surface-variant text-xs font-medium uppercase tracking-widest">Next Tree Level</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-white flex flex-col items-center md:items-start group hover:translate-y-[-4px] transition-transform duration-300">
+<div class="w-12 h-12 bg-primary-container/20 rounded-full flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">water_full</span>
+</div>
+<p class="text-display-lg font-black text-on-surface text-3xl mb-2">1,248</p>
+<p class="text-on-surface-variant font-medium tracking-tight">Bottles avoided</p>
+<div class="mt-4 text-xs text-primary font-bold">+12 this week</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-white flex flex-col items-center md:items-start group hover:translate-y-[-4px] transition-transform duration-300">
+<div class="w-12 h-12 bg-secondary-container/20 rounded-full flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<p class="text-display-lg font-black text-on-surface text-3xl mb-2">¥32,400</p>
+<p class="text-on-surface-variant font-medium tracking-tight">Money saved</p>
+<div class="mt-4 text-xs text-secondary-dim font-bold">Estimated annually</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-white flex flex-col items-center md:items-start group hover:translate-y-[-4px] transition-transform duration-300">
+<div class="w-12 h-12 bg-tertiary-container/20 rounded-full flex items-center justify-center mb-6 text-tertiary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<p class="text-display-lg font-black text-on-surface text-3xl mb-2">84.2 kg</p>
+<p class="text-on-surface-variant font-medium tracking-tight">CO2 Saved</p>
+<div class="mt-4 text-xs text-tertiary font-bold">Equal to 4 trees planted</div>
+</div>
+</section>
+<!-- Journey Roadmap -->
+<section class="mb-12">
+<h2 class="text-2xl font-bold tracking-tight text-on-surface mb-8">Journey Roadmap</h2>
+<div class="relative">
+<!-- Connect Line -->
+<div class="absolute top-1/2 left-0 w-full h-1 bg-surface-container hidden md:block"></div>
+<div class="flex flex-col md:flex-row gap-8 relative z-10 overflow-x-auto no-scrollbar pb-4">
+<!-- Past Milestone -->
+<div class="flex-shrink-0 w-full md:w-64 bg-surface-container-low rounded-lg p-6 flex items-center gap-4 border-l-4 border-primary">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<div>
+<p class="text-xs font-bold text-primary uppercase">Completed</p>
+<p class="font-bold text-on-surface">Sprout Tier</p>
+<p class="text-xs text-on-surface-variant">100 Refills</p>
+</div>
+</div>
+<!-- Current Milestone -->
+<div class="flex-shrink-0 w-full md:w-72 bg-surface-container-lowest rounded-lg p-8 shadow-md border-2 border-primary-fixed">
+<div class="flex items-center justify-between mb-4">
+<p class="text-xs font-bold text-primary uppercase">In Progress</p>
+<span class="material-symbols-outlined text-primary">psychiatry</span>
+</div>
+<p class="text-xl font-bold text-on-surface">Sapling Guardian</p>
+<p class="text-sm text-on-surface-variant mb-4">Reach 1,500 total refills to unlock the Golden Oak sapling.</p>
+<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="w-[70%] h-full bg-primary"></div>
+</div>
+<p class="text-[10px] mt-2 text-right text-on-surface-variant font-bold">1,248 / 1,500</p>
+</div>
+<!-- Future Milestone -->
+<div class="flex-shrink-0 w-full md:w-64 bg-white/40 border border-dashed border-outline-variant rounded-lg p-6 flex items-center gap-4 grayscale opacity-60">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">lock</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase">Future</p>
+<p class="font-bold text-on-surface">Ancient Grove</p>
+<p class="text-xs text-on-surface-variant">5,000 Refills</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Achievement Cards (Editorial Layout) -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20 items-center">
+<div class="relative rounded-xl overflow-hidden aspect-video md:aspect-auto md:h-[400px]">
+<img class="w-full h-full object-cover" data-alt="Sunlight filtering through dense ancient forest canopy with vibrant green moss and towering trees" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQQMxfkZbvHafAl5aLKO6SBeAkIH680SUnTx3jGRWFlZAk0qvQdbDcc-8M1GpxlMwJSH9cB3rp_3C0Kw0XeYcjMYmqlFYA7tWtU1_q1wDH6qgo9KX3lfO1qFcC5KNThrYJlh4JWU71QIreEJYsadgLa5FmJcwFnIS1QpXfI-IyoAihQMlZ7TVFZrYBqr2icnzPbdpRXs9FniEnRoqEh3SGQ03uPtNBRemuRoRcZPLv-9g97M-PtYSyUaEWae4DQrzz48Kkk-NYcX-k"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-8 left-8 right-8 text-white">
+<p class="text-primary-fixed font-bold uppercase tracking-widest text-xs mb-2">Our Collective Impact</p>
+<h3 class="text-3xl font-bold leading-tight">1.2 Million Plastic Bottles Diverted This Month</h3>
+</div>
+</div>
+<div class="space-y-8">
+<div>
+<h3 class="text-2xl font-bold mb-4">Latest Achievement</h3>
+<div class="bg-surface-container-low p-6 rounded-lg flex items-start gap-4">
+<div class="w-14 h-14 bg-secondary-container rounded-xl flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-3xl text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div>
+<p class="font-bold text-lg mb-1">Weekly Warrior</p>
+<p class="text-on-surface-variant text-sm leading-relaxed">You refilled your bottle every single day this week. You've earned the 'Consistent Flow' badge!</p>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-full font-bold tracking-tight shadow-lg shadow-primary/20 transition-all active:scale-95">
+                    Share Your Growth Journey
+                </button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell (from shared renderer) -->
+<nav></nav>
+<!-- Footer -->
+<footer class="w-full py-12 mt-20 border-t border-slate-100 bg-white">
+<div class="max-w-7xl mx-auto px-8 flex flex-col items-center gap-4 opacity-80 hover:opacity-100 transition-opacity">
+<div class="font-bold text-sky-600">mymizu</div>
+<div class="flex gap-6">
+<a class="text-xs font-['Plus_Jakarta_Sans'] text-slate-400 hover:text-sky-500 transition-colors" href="#">Privacy Policy</a>
+<a class="text-xs font-['Plus_Jakarta_Sans'] text-slate-400 hover:text-sky-500 transition-colors" href="#">Terms of Service</a>
+<a class="text-xs font-['Plus_Jakarta_Sans'] text-slate-400 hover:text-sky-500 transition-colors" href="#">Support</a>
+</div>
+<p class="text-xs font-['Plus_Jakarta_Sans'] text-slate-400">© 2024 mymizu - The Fluid Sanctuary</p>
+</div>
+</footer>
+<script src="./ui.js"></script>
+</body></html>

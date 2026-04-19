@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>mymizu - Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="./styles.css" rel="stylesheet"/>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; min-height: max(884px, 100dvh); }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-32" data-page="consumer-profile">
+  <main class="px-6 pt-24 pb-10">
+    <section class="max-w-md mx-auto">
+      <div class="rounded-[2rem] bg-white shadow-[0_20px_50px_rgba(15,23,42,0.08)] p-8 border border-slate-100">
+        <div class="flex items-center gap-4 mb-8">
+          <div class="w-20 h-20 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center">
+            <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">person</span>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-sky-700">Placeholder Profile</p>
+            <h1 class="text-3xl font-black tracking-tight">Your mymizu space</h1>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-sky-50 border border-sky-100 p-5 mb-6">
+          <p class="text-sm font-semibold text-slate-700" id="profile-placeholder-copy">Profile features are coming soon.</p>
+          <p class="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-sky-700" id="profile-placeholder-status">Loading status</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-3xl bg-slate-50 border border-slate-100 p-5">
+            <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-500">Total refills</p>
+            <p class="mt-3 text-3xl font-black text-slate-900" id="profile-refill-total">0</p>
+          </div>
+          <div class="rounded-3xl bg-slate-50 border border-slate-100 p-5">
+            <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-500">Hydration today</p>
+            <p class="mt-3 text-3xl font-black text-slate-900" id="profile-hydration-today">0 ml</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav></nav>
+  <script src="./ui.js"></script>
+</body>
+</html>

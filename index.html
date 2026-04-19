@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>mymizu Dashboard - Map View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="./styles.css" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-dim": "#704700",
+                        "on-surface": "#2c2f32",
+                        "tertiary-fixed": "#aea6ff",
+                        "tertiary": "#564cb5",
+                        "surface-container-high": "#dfe3e7",
+                        "primary-fixed": "#64c2fc",
+                        "on-primary-fixed-variant": "#004463",
+                        "on-secondary-fixed-variant": "#714800",
+                        "on-surface-variant": "#595c5e",
+                        "on-background": "#2c2f32",
+                        "on-tertiary": "#f5f0ff",
+                        "error": "#b31b25",
+                        "tertiary-fixed-dim": "#9f97ff",
+                        "inverse-on-surface": "#9a9da0",
+                        "outline": "#74777a",
+                        "on-error": "#ffefee",
+                        "surface-dim": "#d0d5d9",
+                        "error-container": "#fb5151",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#55b4ee",
+                        "secondary-fixed-dim": "#ffb54b",
+                        "surface": "#f5f7fa",
+                        "error-dim": "#9f0519",
+                        "background": "#f5f7fa",
+                        "surface-tint": "#00628c",
+                        "tertiary-container": "#aea6ff",
+                        "surface-variant": "#d9dde1",
+                        "on-secondary": "#fff0e2",
+                        "on-primary-container": "#003b56",
+                        "on-primary": "#e9f4ff",
+                        "secondary-container": "#ffc880",
+                        "surface-container-highest": "#d9dde1",
+                        "on-tertiary-fixed-variant": "#332691",
+                        "outline-variant": "#abadb0",
+                        "surface-container": "#e5e8ec",
+                        "on-secondary-fixed": "#4b2e00",
+                        "inverse-primary": "#64c2fc",
+                        "on-tertiary-container": "#2a1a88",
+                        "on-primary-fixed": "#002336",
+                        "tertiary-dim": "#4a40a8",
+                        "secondary-fixed": "#ffc880",
+                        "on-secondary-container": "#643f00",
+                        "primary-container": "#64c2fc",
+                        "primary": "#00628c",
+                        "secondary": "#7f5200",
+                        "inverse-surface": "#0b0f11",
+                        "primary-dim": "#00557a",
+                        "on-tertiary-fixed": "#12005c",
+                        "surface-bright": "#f5f7fa",
+                        "on-error-container": "#570008",
+                        "surface-container-low": "#eef1f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container min-h-screen pb-32" data-page="consumer-map">
+<!-- Main Map Canvas -->
+<div class="fixed inset-0 z-0">
+<img class="w-full h-full object-cover grayscale-[20%] brightness-[1.05]" data-alt="Soft-colored minimalist city map of Tokyo showing clean streets and green park areas in a bright airy aesthetic" data-location="Tokyo, Japan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeTeAlan0omT1qzY3kweIP-yr6dw57hkmXKmQ4w0iZ4736JkE9KaW5Wgez5QPbyAc2Cf7NdKm7KvnEjMemSJYGVSk-AXnuuNwPeAPOQAZtSKY72TY_Fy4H4ORWI1n6D_qxnfSIPPVSDfm29HrNgkHhmN299Guq26n6oEJYPWVFrvu3j2SyE0-cYVUYr9NNY6vNMQeY1uaRWVw0-kc_0Nb2ANJCdeLGT7Z5Rmug_zDhDpJp7f-MVzxhAMJiwG1gf30bfPfoB3YPvYre"/>
+<!-- Subtle Map Overlay for Fluid Sanctuary Vibe -->
+<div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
+</div>
+<!-- Top Content Overlay (Search & Nudge) -->
+<div class="fixed top-0 left-0 w-full z-20 px-6 pt-4 space-y-4">
+<!-- Smart Nudge Banner -->
+<div class="w-full max-w-md mx-auto bg-surface-container-lowest/80 backdrop-blur-xl rounded-full p-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between">
+<div class="flex items-center gap-3 pl-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-sm" data-icon="water_drop">water_drop</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[13px] font-bold tracking-tight text-on-surface" id="live-nudge-title">Refill nearby</span>
+<span class="text-[11px] text-on-surface-variant" id="live-nudge-copy">Save ¥150 &amp; 30g CO2</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-5 py-2 rounded-full text-xs font-bold transition-all active:scale-95" id="go-now-button">
+                Go Now
+            </button>
+</div>
+<!-- Minimalist Search Bar -->
+<div class="w-full max-w-md mx-auto relative">
+<div class="absolute left-4 top-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-on-surface-variant/60" data-icon="search">search</span>
+</div>
+<input class="w-full bg-surface-container-lowest/90 backdrop-blur-md rounded-full py-4 pl-12 pr-6 border-none shadow-[0_4px_20px_rgb(0,0,0,0.05)] text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/40" placeholder="Search refill stations..." type="text"/>
+</div>
+</div>
+<!-- Floating Map Controls -->
+<div class="fixed right-6 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-3">
+<button class="w-12 h-12 bg-surface-container-lowest/90 backdrop-blur-md rounded-full shadow-lg flex items-center justify-center text-primary transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="my_location" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-lowest/90 backdrop-blur-md rounded-full shadow-lg flex items-center justify-center text-on-surface-variant transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+</button>
+</div>
+<!-- 'Best Nearby' Bottom Card Drawer -->
+<div class="fixed bottom-[110px] left-0 w-full z-20 px-6">
+<div class="max-w-md mx-auto">
+<div class="flex justify-between items-end mb-4 px-2">
+<div>
+<h3 class="text-xs font-bold uppercase tracking-[0.1em] text-primary">Best Nearby</h3>
+<p class="text-xl font-extrabold tracking-tighter text-on-surface">Fluid Sanctuaries</p>
+</div>
+<button class="text-xs font-bold text-primary flex items-center gap-1 bg-primary/5 px-3 py-1.5 rounded-full">
+                    View All <span class="material-symbols-outlined text-xs" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4 snap-x" id="nearby-stations">
+<!-- Station Card 1 -->
+<a class="min-w-[280px] snap-center bg-surface-container-lowest/95 backdrop-blur-md rounded-lg p-4 shadow-xl flex flex-col gap-3 group transition-transform active:scale-95 no-underline text-current" href="refill.html">
+<div class="relative h-32 w-full rounded-md overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Interior of a modern eco-friendly cafe with wooden accents and indoor plants, warm afternoon sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzfUtnN6HEv9cDaUknqQbsCgAU_Q1VxBK3r91es7YTtjtrCJjguaieeUqLz8jvKLySYGzxB8VCmb5beUkU_ZiFpHWi2LZNShV142u2CLPgx8lM7I64kf8uNv3K5XZ8TZJ7kwq_5H5UHOMMdtlEMF0R3DB7N3FDHj4fuKnYJR-nGjEkmuQPSMW_ioQ0krPEM7VN5FqHnCUL0bUOZyecT-uDGQ9G3m7URDILalhK512TVDpZWtpr4jApkuMFOggCarpbIm5InY7LLiZZ"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full text-[10px] font-bold text-primary shadow-sm" id="station-0-distance">
+                            250m away
+                        </div>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-medium text-on-surface-variant" id="station-0-type">Cafe &amp; Roastery</span>
+<h4 class="text-lg font-bold text-on-surface leading-tight" id="station-0-name">The Green Bean Sanctuary</h4>
+<div class="flex items-center gap-2 mt-1">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold ml-1" id="station-0-rating">4.9</span>
+</div>
+<span class="w-1 h-1 rounded-full bg-outline-variant/30"></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest" id="station-0-note">Always Cold</span>
+</div>
+</div>
+</a>
+<!-- Station Card 2 -->
+<a class="min-w-[280px] snap-center bg-surface-container-lowest/95 backdrop-blur-md rounded-lg p-4 shadow-xl flex flex-col gap-3 transition-transform active:scale-95 no-underline text-current" href="refill.html">
+<div class="relative h-32 w-full rounded-md overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Minimalist street-side water refill fountain station made of polished concrete and stainless steel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVXN0fnXlJUHQW4OexOSxnF7OjUd0HbsNYYH0NKDNb6V9rQ9bv-ZxxzfOMHmXvzgKEzMz146JFfB-IJ7hhj-ATGDKLPJlu_H8RVVkg_TjZr9trY0khSFkqTBNsOzrND7eXY10cdd9lVNszuaXcBqIrME49Xc6HJLBmSbwYpEtWM3howWkAKTwTrxcApztrVJBTCexOwryU_-FbPpZdWzEqLb9GDy4UMr2TDUAZTk7dq-XZBJe6IcM8z2B8kAn0ndEilqtaKY9JKJDB"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full text-[10px] font-bold text-primary shadow-sm" id="station-1-distance">
+                            400m away
+                        </div>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-medium text-on-surface-variant" id="station-1-type">Public Station</span>
+<h4 class="text-lg font-bold text-on-surface leading-tight" id="station-1-name">Ueno Park Hydration Hub</h4>
+<div class="flex items-center gap-2 mt-1">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold ml-1" id="station-1-rating">4.7</span>
+</div>
+<span class="w-1 h-1 rounded-full bg-outline-variant/30"></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest" id="station-1-note">Free Access</span>
+</div>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Shell (from JSON) -->
+<nav></nav>
+<script src="./ui.js"></script>
+</body></html>

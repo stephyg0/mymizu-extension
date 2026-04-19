@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Refill Detail - mymizu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="./styles.css" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-dim": "#704700",
+                    "on-surface": "#2c2f32",
+                    "tertiary-fixed": "#aea6ff",
+                    "tertiary": "#564cb5",
+                    "surface-container-high": "#dfe3e7",
+                    "primary-fixed": "#64c2fc",
+                    "on-primary-fixed-variant": "#004463",
+                    "on-secondary-fixed-variant": "#714800",
+                    "on-surface-variant": "#595c5e",
+                    "on-background": "#2c2f32",
+                    "on-tertiary": "#f5f0ff",
+                    "error": "#b31b25",
+                    "tertiary-fixed-dim": "#9f97ff",
+                    "inverse-on-surface": "#9a9da0",
+                    "outline": "#74777a",
+                    "on-error": "#ffefee",
+                    "surface-dim": "#d0d5d9",
+                    "error-container": "#fb5151",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#55b4ee",
+                    "secondary-fixed-dim": "#ffb54b",
+                    "surface": "#f5f7fa",
+                    "error-dim": "#9f0519",
+                    "background": "#f5f7fa",
+                    "surface-tint": "#00628c",
+                    "tertiary-container": "#aea6ff",
+                    "surface-variant": "#d9dde1",
+                    "on-secondary": "#fff0e2",
+                    "on-primary-container": "#003b56",
+                    "on-primary": "#e9f4ff",
+                    "secondary-container": "#ffc880",
+                    "surface-container-highest": "#d9dde1",
+                    "on-tertiary-fixed-variant": "#332691",
+                    "outline-variant": "#abadb0",
+                    "surface-container": "#e5e8ec",
+                    "on-secondary-fixed": "#4b2e00",
+                    "inverse-primary": "#64c2fc",
+                    "on-tertiary-container": "#2a1a88",
+                    "on-primary-fixed": "#002336",
+                    "tertiary-dim": "#4a40a8",
+                    "secondary-fixed": "#ffc880",
+                    "on-secondary-container": "#643f00",
+                    "primary-container": "#64c2fc",
+                    "primary": "#00628c",
+                    "secondary": "#7f5200",
+                    "inverse-surface": "#0b0f11",
+                    "primary-dim": "#00557a",
+                    "on-tertiary-fixed": "#12005c",
+                    "surface-bright": "#f5f7fa",
+                    "on-error-container": "#570008",
+                    "surface-container-low": "#eef1f4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sprout-float {
+            filter: drop-shadow(0 20px 30px rgba(0, 98, 140, 0.15));
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32" data-page="consumer-refill">
+<!-- Hero Section: Sprout Interaction -->
+<header class="relative w-full h-[442px] flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-primary-container/30 to-background">
+<div class="absolute top-6 left-6 z-20">
+<a class="bg-surface-container-lowest/80 backdrop-blur-md p-3 rounded-full text-primary shadow-sm hover:scale-105 active:scale-95 transition-all inline-flex" href="index.html">
+<span class="material-symbols-outlined">arrow_back</span>
+</a>
+</div>
+<!-- Sprout Character Placeholder -->
+<div class="relative z-10 flex flex-col items-center group">
+<div class="w-64 h-64 relative animate-pulse-slow">
+<img alt="Sprout Character" class="w-full h-full object-contain sprout-float" data-alt="A cheerful green sprout mascot character with leaves on its head and outstretched arms" src="/public/images/sprout-character.png"/>
+</div>
+<div class="mt-4 text-center">
+<h2 class="text-2xl font-extrabold tracking-tight text-primary-dim" id="sprout-status-title">I'm thirsty!</h2>
+<p class="text-on-surface-variant font-medium" id="sprout-status-copy">Feed me to save the planet</p>
+</div>
+</div>
+<!-- Animated Water Drops Decorative -->
+<div class="absolute top-1/4 right-10 opacity-20 transform rotate-12">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div class="absolute bottom-1/4 left-10 opacity-20 transform -rotate-12">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-6 -mt-8 relative z-20">
+<!-- Action Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm mb-6 flex flex-col gap-6">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low rounded-2xl p-4">
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Today's hydration</p>
+<p class="text-2xl font-extrabold text-on-surface mt-2"><span id="daily-consumed">0</span> / <span id="daily-target">2000</span> ml</p>
+<div class="w-full h-2 rounded-full bg-white/70 mt-3 overflow-hidden">
+<div class="h-full bg-primary rounded-full" id="daily-progress-bar" style="width: 0%"></div>
+</div>
+</div>
+<div class="bg-secondary-container/25 rounded-2xl p-4">
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Refills today</p>
+<p class="text-2xl font-extrabold text-on-surface mt-2"><span id="daily-refills">0</span></p>
+<p class="text-sm text-on-surface-variant mt-1" id="sprout-stage-label">Sprout needs water</p>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full w-fit">
+                        Daily refill action
+                    </span>
+<h1 class="text-3xl font-extrabold text-on-surface leading-tight mt-2">Feed Your Sprout</h1>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-sm">location_on</span>
+<span class="text-sm font-medium" id="refill-station-label">Use your next refill to help your companion grow</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-xl flex flex-col items-center">
+<span class="text-primary font-bold text-lg" id="refill-amount-label">+250ml</span>
+<span class="text-[10px] text-on-surface-variant font-medium uppercase tracking-tighter">per refill</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-5 rounded-full font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-primary/20 hover:bg-primary-dim transition-all active:scale-[0.98]" id="feed-sprout-button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">water_full</span>
+                Refill & Feed Sprout
+            </button>
+<button class="w-full bg-surface-container-low text-primary py-4 rounded-full font-bold text-sm flex items-center justify-center gap-3 transition-all active:scale-[0.98]" id="reset-refill-button" type="button">
+<span class="material-symbols-outlined">restart_alt</span>
+                Reset Refill Progress
+            </button>
+</div>
+<section class="mt-10 space-y-10" id="growth-journey">
+<div class="text-center md:text-left">
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">The Fluid Sanctuary</span>
+<h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-on-surface">Your Impact Forest</h2>
+<p class="mt-3 text-sm text-on-surface-variant max-w-xl">Every refill grows your sprout into something bigger. Scroll through your impact story and see how your refill habit turns into long-term change.</p>
+</div>
+
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+<div class="relative flex justify-center">
+<div class="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center">
+<div class="absolute inset-0 rounded-full border-[12px] border-surface-container-low"></div>
+<svg class="absolute inset-0 w-full h-full transform -rotate-90">
+<circle class="text-primary-fixed" cx="50%" cy="50%" fill="none" r="46%" stroke="currentColor" stroke-dasharray="100 100" stroke-dashoffset="30" stroke-width="12" id="growth-progress-ring"></circle>
+</svg>
+<div class="relative z-10 w-64 h-64 md:w-72 md:h-72 bg-surface-container-lowest rounded-full shadow-2xl flex items-center justify-center overflow-hidden border-4 border-white">
+<div class="absolute inset-0 opacity-10 bg-gradient-to-b from-primary to-transparent"></div>
+<div class="text-center p-5">
+<img class="w-32 h-32 md:w-40 md:h-40 object-contain mx-auto mb-3 drop-shadow-xl" data-alt="A cheerful green sprout mascot character with leaves on its head and outstretched arms" src="/public/images/sprout-character.png"/>
+<p class="text-primary font-black text-4xl mb-1 tracking-tighter" id="growth-progress-value">0%</p>
+<p class="text-on-surface-variant text-xs font-medium uppercase tracking-widest">Next Tree Level</p>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-4 md:max-w-sm">
+<div class="bg-secondary-container px-6 py-3 rounded-full flex items-center gap-3 w-fit">
+<span class="material-symbols-outlined text-on-secondary-fixed">workspace_premium</span>
+<span class="text-on-secondary-fixed font-bold text-sm tracking-tight" id="growth-level-label">Level 1 Sprout Starter</span>
+</div>
+<p class="text-lg font-bold text-on-surface" id="growth-roadmap-title">Sapling Guardian</p>
+<p class="text-sm text-on-surface-variant" id="growth-roadmap-copy">Keep refilling to unlock your next tree tier.</p>
+<div class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" id="growth-progress-bar" style="width: 0%"></div>
+</div>
+<p class="text-xs font-bold text-on-surface-variant" id="growth-roadmap-progress">0 / 1,500 refills</p>
+</div>
+</div>
+</div>
+
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-white flex flex-col items-center md:items-start">
+<div class="w-12 h-12 bg-primary-container/20 rounded-full flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">water_full</span>
+</div>
+<p class="text-3xl font-black text-on-surface mb-2" id="growth-bottles-saved">0</p>
+<p class="text-on-surface-variant font-medium tracking-tight">Bottles avoided</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-white flex flex-col items-center md:items-start">
+<div class="w-12 h-12 bg-secondary-container/20 rounded-full flex items-center justify-center mb-6 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<p class="text-3xl font-black text-on-surface mb-2" id="growth-money-saved">¥0</p>
+<p class="text-on-surface-variant font-medium tracking-tight">Money saved</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-white flex flex-col items-center md:items-start">
+<div class="w-12 h-12 bg-tertiary-container/20 rounded-full flex items-center justify-center mb-6 text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<p class="text-3xl font-black text-on-surface mb-2" id="growth-carbon-saved">0.0 kg</p>
+<p class="text-on-surface-variant font-medium tracking-tight">CO2 saved</p>
+</div>
+</section>
+
+<section class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex items-center justify-between gap-4 mb-6">
+<div>
+<h3 class="text-2xl font-bold tracking-tight text-on-surface">Journey Roadmap</h3>
+<p class="mt-2 text-sm text-on-surface-variant">Your refill habit becomes a visible growth path over time.</p>
+</div>
+<button class="px-5 py-3 bg-primary text-on-primary rounded-full font-bold tracking-tight shadow-lg shadow-primary/20 transition-all active:scale-95" id="share-growth-button" data-html2canvas-ignore="true" type="button">
+                    Share Your Growth Journey
+                </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container-low rounded-lg p-6 flex items-center gap-4 border-l-4 border-primary">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<div>
+<p class="text-xs font-bold text-primary uppercase">Completed</p>
+<p class="font-bold text-on-surface">Sprout Tier</p>
+<p class="text-xs text-on-surface-variant">100 Refills</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-6 border-2 border-primary-fixed">
+<div class="flex items-center justify-between mb-4">
+<p class="text-xs font-bold text-primary uppercase">In Progress</p>
+<span class="material-symbols-outlined text-primary">psychiatry</span>
+</div>
+<p class="text-xl font-bold text-on-surface" id="growth-milestone-title">Sapling Guardian</p>
+<p class="text-sm text-on-surface-variant mb-4" id="growth-milestone-copy">Reach 1,500 total refills to unlock the next tree tier.</p>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" id="growth-milestone-bar" style="width: 0%"></div>
+</div>
+<p class="text-[10px] mt-2 text-right text-on-surface-variant font-bold" id="growth-milestone-progress">0 / 1,500</p>
+</div>
+<div class="bg-white/40 border border-dashed border-outline-variant rounded-lg p-6 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">lock</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase">Future</p>
+<p class="font-bold text-on-surface">Ancient Grove</p>
+<p class="text-xs text-on-surface-variant">5,000 Refills</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mandatory Shell) -->
+<nav></nav>
+<!-- Decorative Subtle Background Grain -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] z-[-1]"></div>
+<script src="./ui.js"></script>
+</body></html>
