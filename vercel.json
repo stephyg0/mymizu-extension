@@ -3,18 +3,7 @@
   "buildCommand": "npm run build",
   "functions": {
     "server.js": {
-      "includeFiles": [
-        "build/server.js",
-        "dist/**",
-        "public/**",
-        "admin.html",
-        "refill.html",
-        "growth.html",
-        "profile.html",
-        "zone.html",
-        "styles.css",
-        "ui.js"
-      ]
+      "includeFiles": "{build/server.js,dist/**,public/**,admin.html,refill.html,growth.html,profile.html,zone.html,styles.css,ui.js}"
     }
   },
   "rewrites": [
