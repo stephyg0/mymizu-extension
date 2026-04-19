@@ -2,6 +2,7 @@
   "name": "mymizu-www",
   "version": "1.0.0",
   "description": "MyMizu website",
+  "main": "server.js",
   "scripts": {
     "build:client": "esbuild src/index.js --bundle --outfile=dist/bundle.js --loader:.js=jsx",
     "build:server": "esbuild server/server.jsx --bundle --outfile=build/server.js --platform=node",
@@ -10,7 +11,7 @@
     "start:reload": "nodemon ./build/server.js",
     "build": "npm run build:client && npm run build:server",
     "build:prod": "npm run build:client:prod && npm run build:server:prod",
-    "start": "PORT=3001 node ./build/server.js",
+    "start": "node server.js",
     "restart": "npm run build:client && npm run build:server && nodemon ./build/server.js"
   },
   "dependencies": {

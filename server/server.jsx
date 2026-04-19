@@ -9,7 +9,7 @@ import {App} from "../src/App";
 import {myMizuClient} from "./myMizuClient";
 import i18nConfig from "../src/i18nConfig";
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 const HOST = process.env.HOST || "127.0.0.1";
 const gmapApiKey = config.gmApiKey;
 const gaTag = config.gaTag;
@@ -503,6 +503,21 @@ app.get("/get-marker-moving-map?", async (req, res) => {
   }
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Server is listening on http://${HOST}:${PORT}`);
-});
+const startServer = (port) => {
+  const server = app.listen(port, HOST, () => {
+    console.log(`Server is listening on http://${HOST}:${port}`);
+  });
+
+  server.on("error", (error) => {
+    if (error.code === "EADDRINUSE" && !process.env.PORT) {
+      const nextPort = Number(port) + 1;
+      console.warn(`Port ${port} is in use. Trying ${nextPort}...`);
+      startServer(nextPort);
+      return;
+    }
+
+    throw error;
+  });
+};
+
+startServer(Number(PORT));

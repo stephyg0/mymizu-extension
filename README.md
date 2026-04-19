@@ -674,6 +674,44 @@ To fully clear browser demo state, clear site data in the browser or remove the 
 
 ## Troubleshooting
 
+### Vercel Says No Entrypoint Found
+
+The deployment entrypoint is:
+
+```text
+server.js
+```
+
+`server.js` loads the built server bundle:
+
+```text
+build/server.js
+```
+
+The relevant `package.json` fields are:
+
+```json
+{
+  "main": "server.js",
+  "scripts": {
+    "build": "npm run build:client && npm run build:server",
+    "start": "node server.js"
+  }
+}
+```
+
+Use these Vercel settings:
+
+```text
+Framework Preset: Other
+Install Command: npm install
+Build Command: npm run build
+Output Directory: leave blank
+Root Directory: repository root, the folder containing package.json and server.js
+```
+
+If Vercel still reports no entrypoint, confirm the deployed Git branch includes both `package.json` and `server.js` at the repository root. Also make sure the Vercel project Root Directory is not pointed at `src`, `public`, `server`, or another subfolder.
+
 ### Port Already in Use
 
 If you see:
