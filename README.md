@@ -1,5 +1,7 @@
 # mymizu Smart Refill Network
 
+Live site: https://mymizu-extension.vercel.app/
+
 This project is a demo/prototype web app for a mymizu refill experience. It combines a consumer-facing refill map with a gamified refill journey and an admin dashboard for red-zone diagnostics, refill station expansion suggestions, and example notification prompts.
 
 The site has two main modes:
