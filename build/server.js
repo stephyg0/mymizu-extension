@@ -73127,6 +73127,8 @@ var gmapApiKey = config_default.gmApiKey;
 var gaTag = config_default.gaTag;
 var app = (0, import_express.default)();
 var crypto = require("crypto");
+var ROOT_DIR = import_path.default.resolve(__dirname, "..");
+var fromRoot = (...segments) => import_path.default.join(ROOT_DIR, ...segments);
 var TOKYO_BOUNDS = {
   c1: 35.823,
   c2: 139.988,
@@ -73339,7 +73341,7 @@ var fetchTokyoAdminAnalytics = async (token, language) => {
   };
 };
 var renderAppPage = (res, gmApiKey, gaTag2) => {
-  import_fs.default.readFile(import_path.default.resolve("./public/index.html"), "utf8", (err, data) => {
+  import_fs.default.readFile(fromRoot("public", "index.html"), "utf8", (err, data) => {
     if (err) {
       console.error(err);
       return res.status(500).send("An error occurred");
@@ -73365,29 +73367,29 @@ var renderAppPage = (res, gmApiKey, gaTag2) => {
   });
 };
 app.get("/bundle.js", (req, res) => {
-  res.sendFile(import_path.default.join(__dirname, "../dist/bundle.js"));
+  res.sendFile(fromRoot("dist", "bundle.js"));
 });
-app.use("/public", import_express.default.static(import_path.default.join(__dirname, "../public")));
+app.use("/public", import_express.default.static(fromRoot("public")));
 app.get("/styles.css", (req, res) => {
-  res.sendFile(import_path.default.resolve("./styles.css"));
+  res.sendFile(fromRoot("styles.css"));
 });
 app.get("/ui.js", (req, res) => {
-  res.sendFile(import_path.default.resolve("./ui.js"));
+  res.sendFile(fromRoot("ui.js"));
 });
 app.get("/admin.html", (req, res) => {
-  res.sendFile(import_path.default.resolve("./admin.html"));
+  res.sendFile(fromRoot("admin.html"));
 });
 app.get("/refill.html", (req, res) => {
-  res.sendFile(import_path.default.resolve("./refill.html"));
+  res.sendFile(fromRoot("refill.html"));
 });
 app.get("/growth.html", (req, res) => {
-  res.sendFile(import_path.default.resolve("./growth.html"));
+  res.sendFile(fromRoot("growth.html"));
 });
 app.get("/profile.html", (req, res) => {
-  res.sendFile(import_path.default.resolve("./profile.html"));
+  res.sendFile(fromRoot("profile.html"));
 });
 app.get("/zone.html", (req, res) => {
-  res.sendFile(import_path.default.resolve("./zone.html"));
+  res.sendFile(fromRoot("zone.html"));
 });
 app.get("/admin/config", (req, res) => {
   res.status(200).json({

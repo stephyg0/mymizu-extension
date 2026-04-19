@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "functions": {
+    "server.js": {
+      "includeFiles": [
+        "build/server.js",
+        "dist/**",
+        "public/**",
+        "admin.html",
+        "refill.html",
+        "growth.html",
+        "profile.html",
+        "zone.html",
+        "styles.css",
+        "ui.js"
+      ]
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/server.js"
+    }
+  ]
+}

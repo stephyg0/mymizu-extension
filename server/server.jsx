@@ -15,6 +15,8 @@ const gmapApiKey = config.gmApiKey;
 const gaTag = config.gaTag;
 const app = express();
 const crypto = require('crypto');
+const ROOT_DIR = path.resolve(__dirname, "..");
+const fromRoot = (...segments) => path.join(ROOT_DIR, ...segments);
 
 const TOKYO_BOUNDS = {
   c1: 35.823,
@@ -288,7 +290,7 @@ const fetchTokyoAdminAnalytics = async (token, language) => {
 };
 
 const renderAppPage = (res, gmApiKey, gaTag) => {
-  fs.readFile(path.resolve("./public/index.html"), "utf8", (err, data) => {
+  fs.readFile(fromRoot("public", "index.html"), "utf8", (err, data) => {
     if (err) {
       console.error(err);
       return res.status(500).send("An error occurred");
@@ -324,37 +326,37 @@ const renderAppPage = (res, gmApiKey, gaTag) => {
 
 
 app.get("/bundle.js", (req, res) => {
-  res.sendFile(path.join(__dirname, "../dist/bundle.js"));
+  res.sendFile(fromRoot("dist", "bundle.js"));
 });
 
-app.use("/public", express.static(path.join(__dirname, "../public")));
+app.use("/public", express.static(fromRoot("public")));
 
 app.get("/styles.css", (req, res) => {
-  res.sendFile(path.resolve("./styles.css"));
+  res.sendFile(fromRoot("styles.css"));
 });
 
 app.get("/ui.js", (req, res) => {
-  res.sendFile(path.resolve("./ui.js"));
+  res.sendFile(fromRoot("ui.js"));
 });
 
 app.get("/admin.html", (req, res) => {
-  res.sendFile(path.resolve("./admin.html"));
+  res.sendFile(fromRoot("admin.html"));
 });
 
 app.get("/refill.html", (req, res) => {
-  res.sendFile(path.resolve("./refill.html"));
+  res.sendFile(fromRoot("refill.html"));
 });
 
 app.get("/growth.html", (req, res) => {
-  res.sendFile(path.resolve("./growth.html"));
+  res.sendFile(fromRoot("growth.html"));
 });
 
 app.get("/profile.html", (req, res) => {
-  res.sendFile(path.resolve("./profile.html"));
+  res.sendFile(fromRoot("profile.html"));
 });
 
 app.get("/zone.html", (req, res) => {
-  res.sendFile(path.resolve("./zone.html"));
+  res.sendFile(fromRoot("zone.html"));
 });
 
 app.get("/admin/config", (req, res) => {
